@@ -3,7 +3,7 @@ kind: ClusterImageCatalog
 metadata:
   name: postgresql-minimal-trixie-maarlab-rethinking
   labels:
-    images.cnpg.io/date: "20261214"
+    images.cnpg.io/date: "20261221"
     images.cnpg.io/family: postgresql
     images.cnpg.io/os: trixie
     images.cnpg.io/publisher: maarlab-rethinking
@@ -11,13 +11,13 @@ metadata:
 spec:
   images:
     - major: 15
-      image: ghcr.io/cloudnative-pg/postgresql:15.20-202612140810-minimal-trixie@sha256:68dbfeed49b5fab7a7539215770690666d8aa56318b323b0eadf59a12cef0b53
+      image: ghcr.io/cloudnative-pg/postgresql:15.20-202612210809-minimal-trixie@sha256:b1f0769720ec823597b913ee5eeddd836ff7821df54a1d7781cc050b10d7bd32
     - major: 16
-      image: ghcr.io/cloudnative-pg/postgresql:16.16-202612140810-minimal-trixie@sha256:ab6a333b523a20ee222d0739d33d3f94241adda5c42025749aa96f706a847e2b
+      image: ghcr.io/cloudnative-pg/postgresql:16.16-202612210809-minimal-trixie@sha256:f3a635de522d50756e4bf45e8c6d253f1d4595972c059e9881dbd80088ccc6d9
     - major: 17
-      image: ghcr.io/cloudnative-pg/postgresql:17.12-202612140810-minimal-trixie@sha256:818f7c571aef296e5b78771330b3418f63302754686927948213cdb24770cc2b
+      image: ghcr.io/cloudnative-pg/postgresql:17.12-202612210809-minimal-trixie@sha256:cc034525dd9b064022fdd72fb3653167fcd396e1bcfa0aea5f6185e1ac374b52
     - major: 18
-      image: ghcr.io/cloudnative-pg/postgresql:18.7-202612140810-minimal-trixie@sha256:219bfbb7aba55a5bb19af7e4969aed6c8c88d1b6e86439a38df66ff3ce84fdcd
+      image: ghcr.io/cloudnative-pg/postgresql:18.7-202612210809-minimal-trixie@sha256:ab3f69f6704b134a409636e74c0f7f6c6550826511687d9ae720ff0488612da0
       extensions:
         - name: citus
           image:
@@ -26,22 +26,22 @@ spec:
             - system
         - name: pg-crash
           image:
-            reference: ghcr.io/cloudnative-pg/pg-crash:0.3-202612101312-18-trixie@sha256:1d88f9667fa3d4955877fd6f9bef2d77c58a7f366341ecdf776a83665867da85
+            reference: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-18-trixie@sha256:0570b9bc93e30c396047a8606c61319499037ef63cb023ae87c3889dea97762e
         - name: pg-ivm
           image:
-            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612101312-18-trixie@sha256:952702a7712ff99bcb34cc625f66474d8d2acc2269eb5bf2925d511dfbc47b87
+            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612211314-18-trixie@sha256:a809b9f77e080f9d6cfa38a51d0bba968e5a375ba5c9f8e734445a757cce77bd
         - name: pgaudit
           image:
-            reference: ghcr.io/cloudnative-pg/pgaudit:18.1-202612101312-18-trixie@sha256:4856e933a91e5590cac15ad22c400d9adc23be19bcb6503a40a5429a0853900b
+            reference: ghcr.io/cloudnative-pg/pgaudit:18.1-202612211314-18-trixie@sha256:6a4af80fe676e4da856d2ad324cffbddfc9f08b3ad03b83eb6cfa5714e46853d
         - name: pgrouting
           image:
-            reference: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612101312-18-trixie@sha256:dd4c8a573836f7a0cf4ad774ad25dc80718e5fcd7b3a17fbebdefc64e01a9de7
+            reference: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612211314-18-trixie@sha256:992804e75802ece6dc8ae998794cda70dc0d6793eff07d9042873f08bf40199d
         - name: pgvector
           image:
-            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612120559-18-trixie@sha256:092fa9ef93058a1be8f7579fb95c07e05c36791a9ea236e5acf3fe7a91279fa6
+            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612211314-18-trixie@sha256:641a41219cb4aaa5a968cf53fafd82680631677aa30ffabde572c46cdfbff19b
         - name: postgis
           image:
-            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612120600-18-trixie@sha256:7d3f9c61d186f44a0a10707ca3f6b40b6bd191537862feac2653d75aeb69c597
+            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612211314-18-trixie@sha256:ee6e9589c31d235b36df9f56ea8ccbaaa086d6ec50a5c37f0934227a16581bb1
           ld_library_path:
             - system
           env:
@@ -51,31 +51,31 @@ spec:
               value: ${image_root}/share/proj
         - name: timescaledb-oss
           image:
-            reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612101312-18-trixie@sha256:4d396d2d87d9bc368d38251a3805bad8923be4aa8d046877f40d6a1d33e79bec
+            reference: ghcr.io/cloudnative-pg/timescaledb-oss:2.32.0-202612211314-18-trixie@sha256:4d676814d674379b4f0d2c4e548f9394627ebc13bdcb8b92cfa74edcb8b80993
         - name: wal2json
           image:
-            reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612101312-18-trixie@sha256:aa1501c32d1ab2514fa27f34b9e52e0d5755dbd1b5348fa411a1ae95d69e7a08
+            reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-18-trixie@sha256:8558710697099208adca3a816c309af51cd96dcc26bb44909345d00f9ab5339f
     - major: 19
-      image: ghcr.io/cloudnative-pg/postgresql:19.0-202612140810-minimal-trixie@sha256:bd26815770c863bc4b93365fa90a978b7c82003e4795bd371250cecc5de6637b
+      image: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-minimal-trixie@sha256:fadec19fa20bff42f0bdeeb340b990b1f82fcd15510b8dcc942f9f362a893206
       extensions:
         - name: pg-crash
           image:
-            reference: ghcr.io/cloudnative-pg/pg-crash:0.3-202612101312-19-trixie@sha256:eef640b32c0ac1b33bf50c0f79995979c4a6a9b27052752fb0fe45253c07789f
+            reference: ghcr.io/cloudnative-pg/pg-crash:0.3-202612211314-19-trixie@sha256:5a1088fc0750814cff08b88896e2baaf5efba276a667e3a9d50a9a44d8da541a
         - name: pg-ivm
           image:
-            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612101312-19-trixie@sha256:e95aa02f9e13578cb841f9cc547bdfc439e15a22ae477b5f92c9d9135e18bd76
+            reference: ghcr.io/cloudnative-pg/pg-ivm:1.17-202612211314-19-trixie@sha256:a06dc968e400f1d45d606f6995ab82aa93fc7ffc74d2bcbbf26cb55c87016597
         - name: pgaudit
           image:
-            reference: ghcr.io/cloudnative-pg/pgaudit:19.0-202612101312-19-trixie@sha256:de02154ef62e9ee788f32113d8dc3bcea3031bed8b53db964a9213dfcdb4b691
+            reference: ghcr.io/cloudnative-pg/pgaudit:19.0-202612211314-19-trixie@sha256:6e235f1ac9800bb80ef40abf0bf010cccef1c1da8b3ac595f63beb13c669a7b0
         - name: pgrouting
           image:
-            reference: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612101312-19-trixie@sha256:923d14361008d275eb2b49331188e8279ad6c0bee44783cf5347c160efdf9581
+            reference: ghcr.io/cloudnative-pg/pgrouting:4.0.3-202612211314-19-trixie@sha256:7aa0f3fe285dee59fa5351513ba0bf49522f332189ec68fa636ac7b0abe8545d
         - name: pgvector
           image:
-            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612120559-19-trixie@sha256:9207c60be84f89d57ddd98c7315fe83cdb860929a6fb0e2433a14477f3418694
+            reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-202612211314-19-trixie@sha256:6a579d39a92ac29e0afa52966c4cd1595b5cb675b503f65ca412738290dce4ec
         - name: postgis
           image:
-            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612120600-19-trixie@sha256:6a2b1f88791362f8255de5a935962e43dfd9a3850b57ed79d24e3dc53c1aac05
+            reference: ghcr.io/cloudnative-pg/postgis-extension:3.7.0-202612211314-19-trixie@sha256:59c6e2e4473a3de68f84425eea0e7a791c40609777be31a2e79b2b5fb02edb24
           ld_library_path:
             - system
           env:
@@ -85,4 +85,4 @@ spec:
               value: ${image_root}/share/proj
         - name: wal2json
           image:
-            reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612101312-19-trixie@sha256:798d01577569676fb2bd3b92166a4a4a6753dbaaf47032e612dacb9b9c794201
+            reference: ghcr.io/cloudnative-pg/wal2json:2.7-202612211314-19-trixie@sha256:343da94743bb1953a8cf13997bf0f5aa746be9f815eaf23b73d428c35c9ea6ca
